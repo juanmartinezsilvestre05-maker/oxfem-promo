@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XOX Fem® | ¡Compresas Gratis 0€! Iniciativa Solidaria</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons (SVG ligeros) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        xoxPink: '#EC4899',
+                        xoxRose: '#F43F5E',
+                        xoxViolet: '#8B5CF6',
+                        xoxPurple: '#6D28D9',
+                        xoxYellow: '#FACC15',
+                        xoxYellowHover: '#EAB308',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #EC4899 0%, #A855F7 55%, #7C3AED 100%);
+        }
+        .soft-gradient {
+            background: linear-gradient(180deg, #FDF2F8 0%, #F5F3FF 100%);
+        }
+        /* Animación suave para el carrito deslizable */
+        #cart-drawer {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Banner superior tipo anuncio web (con etiqueta "Anuncio" y botón X para cerrar) -->
+    <div id="top-ad-banner" class="bg-gradient-to-r from-pink-600 via-purple-600 to-violet-700 text-white py-2.5 px-4 text-xs sm:text-sm relative shadow-md z-40">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 pr-8 text-center">
+            <span class="bg-white/20 border border-white/30 text-white font-semibold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider shrink-0">Anuncio</span>
+            <p class="font-medium">¡Iniciativa solidaria <strong>XOX Fem®</strong>! Compresas 100% gratis (0€) con envío incluido.</p>
+        </div>
+        <button onclick="document.getElementById('top-ad-banner').style.display='none'" aria-label="Cerrar anuncio" class="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-white/20 transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+    </div>
+
+    <!-- Navegación -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-pink-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Logo XOX Fem -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl hero-gradient flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
+                    <i data-lucide="heart" class="w-5 h-5 fill-current"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-pink-600 to-violet-600 bg-clip-text text-transparent leading-none">XOX Fem<sup class="text-xs font-bold text-pink-500">®</sup></span>
+                    <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest mt-0.5">Iniciativa Solidaria</span>
+                </div>
+            </a>
+
+            <!-- Enlaces Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                <a href="#catalogo" class="hover:text-pink-600 transition">Catálogo</a>
+                <a href="#como-funciona" class="hover:text-pink-600 transition">Cómo funciona</a>
+                <a href="#faq" class="hover:text-pink-600 transition">Preguntas frecuentes</a>
+            </nav>
+
+            <!-- Botón Carrito -->
+            <button onclick="openCart()" class="relative flex items-center gap-2 bg-pink-50 hover:bg-pink-100 text-pink-700 border border-pink-200 px-4 py-2 rounded-full font-semibold text-sm transition shadow-sm">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                <span class="hidden sm:inline">Tu Pack</span>
+                <span id="cart-count" class="bg-xoxPink text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-gradient text-white relative overflow-hidden">
+        <!-- Formas decorativas de fondo -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-pink-300/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Columna de texto -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm border border-white/30 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-6">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-xoxYellow"></i>
+                        <span>Iniciativa Solidaria • Salud Menstrual Universal</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6 drop-shadow-sm">
+                        Compresas <span class="text-xoxYellow">Gratis.</span><br>
+                        <span class="text-2xl sm:text-4xl lg:text-4xl font-bold text-pink-50 block mt-2">Sin trucos ni suscripciones</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-white/90 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        En <strong>XOX Fem®</strong> creemos que el acceso a la higiene menstrual es un derecho, no un lujo. Elige los tipos de compresas 100% algodón hipoalergénico que necesitas y recíbelas en casa totalmente gratis (<strong>0€</strong>).
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#catalogo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-xoxYellow hover:bg-xoxYellowHover text-slate-900 font-extrabold text-base px-8 py-4 rounded-full shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5 transition">
+                            <span>¡Pedir mi pack gratis!</span>
+                            <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                    <!-- Sellos de confianza -->
+                    <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-white/90">
+                        <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-xoxYellow"></i> 100% Algodón hipoalergénico</span>
+                        <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-xoxYellow"></i> Sin tarjeta de crédito</span>
+                        <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-xoxYellow"></i> Envío gratis en 48h</span>
+                    </div>
+                </div>
+
+                <!-- Columna Visual (Ilustración SVG estilizada del pack XOX Fem) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm">
+                        <div class="bg-white/20 backdrop-blur-md border border-white/30 rounded-3xl p-8 shadow-2xl text-center transform rotate-1 hover:rotate-0 transition duration-500">
+                            <!-- Icono/Logo SVG de paquete de compresas -->
+                            <svg viewBox="0 0 220 220" class="w-48 h-48 mx-auto drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="packGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#FDF2F8"/>
+                                        <stop offset="100%" stop-color="#E9D5FF"/>
+                                    </linearGradient>
+                                    <linearGradient id="stripeGrad" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#EC4899"/>
+                                        <stop offset="100%" stop-color="#8B5CF6"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Sombra -->
+                                <ellipse cx="110" cy="195" rx="75" ry="12" fill="rgba(0,0,0,0.18)"/>
+                                <!-- Cuerpo del paquete -->
+                                <rect x="42" y="30" width="136" height="160" rx="22" fill="url(#packGrad)" stroke="#FFFFFF" stroke-width="4"/>
+                                <!-- Franja superior -->
+                                <path d="M42 62 C75 45, 145 80, 178 62 L178 100 C145 118, 75 82, 42 100 Z" fill="url(#stripeGrad)"/>
+                                <!-- Corazón logo -->
+                                <path d="M110 79 C110 79 98 70 98 63 C98 58 102 55 106 55 C108.5 55 110 57 110 57 C110 57 111.5 55 114 55 C118 55 122 58 122 63 C122 70 110 79 110 79 Z" fill="#FFFFFF"/>
+                                <!-- Texto en paquete -->
+                                <text x="110" y="128" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="22" fill="#831843" text-anchor="middle">XOX Fem®</text>
+                                <text x="110" y="146" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="11" fill="#7C3AED" text-anchor="middle">100% ALGODÓN</text>
+                                <!-- Etiqueta 0€ -->
+                                <rect x="65" y="158" width="90" height="22" rx="11" fill="#FACC15"/>
+                                <text x="110" y="173" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11" fill="#0F172A" text-anchor="middle">PACK GRATIS 0€</text>
+                            </svg>
+                            <div class="mt-4 bg-white rounded-2xl p-3 text-slate-800 shadow-inner flex items-center justify-between">
+                                <div class="text-left">
+                                    <p class="text-xs font-semibold text-slate-500 uppercase">Precio final</p>
+                                    <p class="text-xl font-extrabold text-pink-600">0,00 € <span class="text-xs font-normal text-slate-400 line-through">4,99 €</span></p>
+                                </div>
+                                <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full">Envío incluido</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA (3 pasos sencillos) -->
+    <section id="como-funciona" class="py-12 bg-white border-b border-pink-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-pink-50/60 border border-pink-100">
+                    <div class="w-10 h-10 rounded-xl bg-pink-500 text-white font-bold flex items-center justify-center shrink-0">1</div>
+                    <div>
+                        <h3 class="font-bold text-slate-900">Elige tu pack</h3>
+                        <p class="text-sm text-slate-600 mt-1">Combina los distintos tipos de flujo según tus necesidades. Todo cuesta 0€.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-purple-50/60 border border-purple-100">
+                    <div class="w-10 h-10 rounded-xl bg-purple-600 text-white font-bold flex items-center justify-center shrink-0">2</div>
+                    <div>
+                        <h3 class="font-bold text-slate-900">Pon tu dirección</h3>
+                        <p class="text-sm text-slate-600 mt-1">No te pediremos tarjeta bancaria ni datos de pago. Solo dónde enviarlo.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-amber-50/70 border border-amber-200">
+                    <div class="w-10 h-10 rounded-xl bg-xoxYellow text-slate-900 font-bold flex items-center justify-center shrink-0">3</div>
+                    <div>
+                        <h3 class="font-bold text-slate-900">Recíbelo gratis en 48h</h3>
+                        <p class="text-sm text-slate-600 mt-1">Envío discreto, rápido y 100% financiado por la iniciativa XOX Fem®.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO INTERACTIVO -->
+    <section id="catalogo" class="py-16 sm:py-20 soft-gradient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-pink-600 font-bold text-xs uppercase tracking-widest">Catálogo Solidario</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Elige tus compresas gratis</h2>
+                <p class="text-slate-600 mt-3">Todas nuestras compresas están hechas de <strong>100% algodón hipoalergénico</strong>. Filtra por flujo y añádelas por <strong>0€</strong>.</p>
+            </div>
+
+            <!-- Filtros por flujo -->
+            <div id="filter-buttons" class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+                <button data-filter="todos" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-bold transition shadow-sm bg-gradient-to-r from-pink-500 to-violet-600 text-white">Todos</button>
+                <button data-filter="diario" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-slate-700 border border-pink-200 hover:border-pink-400">Diario</button>
+                <button data-filter="moderado" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-slate-700 border border-pink-200 hover:border-pink-400">Moderado</button>
+                <button data-filter="nocturno" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-slate-700 border border-pink-200 hover:border-pink-400">Nocturno</button>
+                <button data-filter="postparto" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-slate-700 border border-pink-200 hover:border-pink-400">Postparto / Extra</button>
+            </div>
+
+            <!-- Grid de productos -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Los productos se renderizan dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES (FAQ) -->
+    <section id="faq" class="py-16 sm:py-20 bg-white border-t border-pink-100">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-purple-600 font-bold text-xs uppercase tracking-widest">Transparencia total</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Preguntas Frecuentes</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Item 1 -->
+                <div class="bg-slate-50 rounded-2xl border border-pink-100 shadow-sm overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-slate-800 hover:text-pink-600 transition">
+                        <span>¿De verdad son gratis?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-pink-500 transition-transform duration-200"></i>
+                    </button>
+                    <div class="px-6 pb-4 text-sm text-slate-600 hidden leading-relaxed">
+                        Sí. Todos los productos del catálogo cuestan <strong>0,00 €</strong>. No hay suscripciones, ni cuotas ocultas, ni te pediremos tarjeta bancaria. Esta página es una iniciativa solidaria de demostración para concienciar sobre el acceso universal a la salud menstrual.
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="bg-slate-50 rounded-2xl border border-pink-100 shadow-sm overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-slate-800 hover:text-pink-600 transition">
+                        <span>¿Hay gastos de envío?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-pink-500 transition-transform duration-200"></i>
+                    </button>
+                    <div class="px-6 pb-4 text-sm text-slate-600 hidden leading-relaxed">
+                        No. El envío a domicilio en <strong>48 horas</strong> es completamente gratuito (0€) y se realiza en un paquete discreto sin logotipos llamativos en el exterior.
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="bg-slate-50 rounded-2xl border border-pink-100 shadow-sm overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-slate-800 hover:text-pink-600 transition">
+                        <span>¿De qué material están hechas?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-pink-500 transition-transform duration-200"></i>
+                    </button>
+                    <div class="px-6 pb-4 text-sm text-slate-600 hidden leading-relaxed">
+                        Todas las compresas <strong>XOX Fem®</strong> están fabricadas con <strong>100% algodón hipoalergénico</strong>, libres de cloro, perfumes y blanqueantes sintéticos, para proteger incluso las pieles más sensibles.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-300 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg hero-gradient flex items-center justify-center text-white">
+                    <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+                </div>
+                <span class="font-bold text-white tracking-tight">XOX Fem®</span>
+            </div>
+            <p class="text-xs text-slate-400">
+                Aviso: Esta página es una iniciativa solidaria de demostración creada con fines educativos y de presentación. © 2026 XOX Fem®.
+            </p>
+        </div>
+    </footer>
+
+    <!-- OVERLAY DEL CARRITO -->
+    <div id="cart-overlay" onclick="closeCart()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- CARRITO / RESUMEN DE PEDIDO DESLIZABLE -->
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full flex flex-col">
+        <!-- Header del carrito -->
+        <div class="p-5 border-b border-pink-100 flex items-center justify-between hero-gradient text-white">
+            <div class="flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                <h2 class="font-extrabold text-lg">Tu Pack Gratis (0€)</h2>
+            </div>
+            <button onclick="closeCart()" aria-label="Cerrar carrito" class="p-1.5 rounded-full hover:bg-white/20 transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Contenido dinámico del carrito -->
+        <div id="cart-body" class="flex-1 overflow-y-auto p-5">
+            <!-- Vista 1: Lista de productos -->
+            <div id="cart-items-view">
+                <div id="cart-empty" class="text-center py-12">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-pink-50 flex items-center justify-center text-pink-400 mb-4">
+                        <i data-lucide="package-open" class="w-8 h-8"></i>
+                    </div>
+                    <p class="font-bold text-slate-700">Tu pack está vacío</p>
+                    <p class="text-sm text-slate-500 mt-1">Añade las compresas que necesites desde el catálogo por 0€.</p>
+                </div>
+                <div id="cart-list" class="space-y-4"></div>
+            </div>
+
+            <!-- Vista 2: Formulario de envío -->
+            <div id="checkout-form-view" class="hidden">
+                <button onclick="showCartItems()" class="inline-flex items-center gap-1.5 text-sm font-semibold text-pink-600 hover:text-pink-700 mb-4">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Volver al resumen
+                </button>
+                <h3 class="font-extrabold text-xl text-slate-900 mb-1">Datos de envío (0€)</h3>
+                <p class="text-xs text-slate-500 mb-5">No se requiere tarjeta bancaria. Solo dinos dónde enviarlo.</p>
+
+                <form id="shipping-form" onsubmit="submitOrder(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nombre completo *</label>
+                        <input type="text" id="ship-name" required placeholder="Ej. Laura García" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none text-sm transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Dirección de entrega *</label>
+                        <input type="text" id="ship-address" required placeholder="Calle, número, piso..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none text-sm transition">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Código Postal *</label>
+                            <input type="text" id="ship-zip" required pattern="[0-9]{4,5}" placeholder="28001" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none text-sm transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ciudad *</label>
+                            <input type="text" id="ship-city" required placeholder="Madrid" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none text-sm transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Correo electrónico *</label>
+                        <input type="email" id="ship-email" required placeholder="tu@correo.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-pink-500 focus:ring-2 focus:ring-pink-200 outline-none text-sm transition">
+                    </div>
+                    <button type="submit" class="w-full bg-xoxYellow hover:bg-xoxYellowHover text-slate-900 font-extrabold py-3.5 rounded-full shadow-lg transition mt-2">
+                        CONFIRMAR PEDIDO GRATIS (0€)
+                    </button>
+                </form>
+            </div>
+
+            <!-- Vista 3: Confirmación de pedido -->
+            <div id="confirmation-view" class="hidden text-center py-8">
+                <div class="w-20 h-20 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-5 shadow-inner">
+                    <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+                </div>
+                <h3 class="text-2xl font-extrabold text-slate-900 mb-2">¡Pedido confirmado!</h3>
+                <p class="text-sm text-slate-600 mb-4">
+                    Gracias, <span id="conf-name" class="font-bold text-pink-600"></span>. Hemos registrado tu pack gratuito <strong>XOX Fem®</strong> por un total de <strong>0,00 €</strong>.
+                </p>
+                <div class="bg-pink-50 border border-pink-100 rounded-2xl p-4 text-left text-xs text-slate-700 space-y-1.5 mb-6">
+                    <p><strong>Nº de seguimiento:</strong> <span id="conf-order-id" class="font-mono font-bold"></span></p>
+                    <p><strong>Envío a:</strong> <span id="conf-address"></span></p>
+                    <p><strong>Correo:</strong> <span id="conf-email"></span></p>
+                </div>
+                <button onclick="resetAndClose()" class="w-full hero-gradient text-white font-bold py-3.5 rounded-full shadow-md hover:opacity-95 transition">
+                    Seguir explorando XOX Fem®
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer del carrito (Total y botón continuar) -->
+        <div id="cart-footer" class="p-5 border-t border-pink-100 bg-slate-50 hidden">
+            <div class="flex items-center justify-between text-sm text-slate-600 mb-1">
+                <span>Subtotal productos</span>
+                <span class="font-semibold">0,00 €</span>
+            </div>
+            <div class="flex items-center justify-between text-sm text-slate-600 mb-3">
+                <span>Gastos de envío</span>
+                <span class="font-bold text-emerald-600">GRATIS</span>
+            </div>
+            <div class="flex items-center justify-between text-lg font-extrabold text-slate-900 border-t border-slate-200 pt-3 mb-4">
+                <span>Total a pagar</span>
+                <span class="text-pink-600">0,00 €</span>
+            </div>
+            <button onclick="showCheckoutForm()" class="w-full bg-xoxYellow hover:bg-xoxYellowHover text-slate-900 font-extrabold py-3.5 rounded-full shadow-md transition flex items-center justify-center gap-2">
+                <span>Continuar al envío</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Notificación Toast (sin alert()) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-full shadow-xl text-sm font-semibold flex items-center gap-2 z-50 hidden transition-all">
+        <i data-lucide="check-circle" class="w-4 h-4 text-xoxYellow"></i>
+        <span id="toast-msg">Añadido al pack gratis (0€)</span>
+    </div>
+
+    <script>
+        // --- DATOS DEL CATÁLOGO (6 tipos de compresas gratis) ---
+        const products = [
+            {
+                id: 'diario-eco',
+                name: 'Protegeslips diarios ultra finos',
+                category: 'diario',
+                categoryLabel: 'Diario',
+                units: '24 uds.',
+                drops: 1,
+                originalPrice: '3,49 €',
+                desc: '100% algodón hipoalergénico, transpirables y sin perfumes para frescura diaria.',
+                badge: 'Ultra fino',
+                colorFrom: '#FFF1F2',
+                colorTo: '#FFE4E6',
+                accent: '#F43F5E'
+            },
+            {
+                id: 'moderado-alas',
+                name: 'Moderado con alas 100% algodón',
+                category: 'moderado',
+                categoryLabel: 'Moderado',
+                units: '14 uds.',
+                drops: 3,
+                originalPrice: '4,29 €',
+                desc: 'Suaves, cómodas y con alas anatómicas que se adaptan a tu movimiento.',
+                badge: 'Más pedida',
+                colorFrom: '#FDF2F8',
+                colorTo: '#FCE7F3',
+                accent: '#EC4899'
+            },
+            {
+                id: 'moderado-sin-alas',
+                name: 'Moderado suave sin alas',
+                category: 'moderado',
+                categoryLabel: 'Moderado',
+                units: '16 uds.',
+                drops: 3,
+                originalPrice: '3,99 €',
+                desc: 'Comodidad clásica y discreción total con capa superior de algodón puro.',
+                badge: 'Piel sensible',
+                colorFrom: '#FDF4FF',
+                colorTo: '#FAE8FF',
+                accent: '#C026D3'
+            },
+            {
+                id: 'nocturno-alas',
+                name: 'Nocturna con alas',
+                category: 'nocturno',
+                categoryLabel: 'Nocturno',
+                units: '12 uds.',
+                drops: 4,
+                originalPrice: '4,79 €',
+                desc: 'Núcleo súper absorbente y parte trasera ancha para dormir tranquila.',
+                badge: 'Alta absorción',
+                colorFrom: '#FAF5FF',
+                colorTo: '#F3E8FF',
+                accent: '#9333EA'
+            },
+            {
+                id: 'nocturno-extra',
+                name: 'Nocturna extra larga',
+                category: 'nocturno',
+                categoryLabel: 'Nocturno',
+                units: '10 uds.',
+                drops: 5,
+                originalPrice: '4,99 €',
+                desc: 'Máxima cobertura y absorción rápida para flujos intensos sin fugas.',
+                badge: 'Máxima protección',
+                colorFrom: '#F5F3FF',
+                colorTo: '#EDE9FE',
+                accent: '#7C3AED'
+            },
+            {
+                id: 'postparto-extra',
+                name: 'Postparto / Extra absorbente',
+                category: 'postparto',
+                categoryLabel: 'Postparto / Extra',
+                units: '10 uds.',
+                drops: 5,
+                originalPrice: '5,49 €',
+                desc: 'Anatómica, extra suave y sin blanqueantes. Ideal tras el parto o flujo muy abundante.',
+                badge: 'Cuidado extra',
+                colorFrom: '#FDF2F8',
+                colorTo: '#EDE9FE',
+                accent: '#DB2777'
+            }
+        ];
+
+        // Estado del carrito
+        let cart = [];
+
+        // Inicializar iconos y renderizar
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderProducts('todos');
+            setupFilters();
+        });
+
+        // Renderizar tarjetas de producto
+        function renderProducts(filter) {
+            const grid = document.getElementById('products-grid');
+            const filtered = filter === 'todos' ? products : products.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(p => {
+                // Gotas de absorción visuales
+                const dropsHtml = Array.from({ length: 5 }, (_, i) =>
+                    `<span class="w-2.5 h-2.5 rounded-full ${i < p.drops ? 'bg-pink-500' : 'bg-slate-200'}"></span>`
+                ).join('');
+
+                return `
+                <article class="bg-white rounded-3xl border border-pink-100 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
+                    <!-- Cabecera visual del producto -->
+                    <div class="p-6 relative flex items-center justify-center" style="background: linear-gradient(135deg, ${p.colorFrom}, ${p.colorTo});">
+                        <span class="absolute top-3 left-3 bg-white/90 text-slate-800 text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">${p.badge}</span>
+                        <svg viewBox="0 0 120 120" class="w-28 h-28 drop-shadow">
+                            <rect x="24" y="14" width="72" height="92" rx="14" fill="#FFFFFF" stroke="${p.accent}" stroke-width="3"/>
+                            <rect x="24" y="34" width="72" height="22" fill="${p.accent}" opacity="0.9"/>
+                            <text x="60" y="49" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="10" fill="#FFFFFF" text-anchor="middle">XOX Fem®</text>
+                            <text x="60" y="76" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9" fill="#334155" text-anchor="middle">${p.units}</text>
+                            <rect x="38" y="85" width="44" height="12" rx="6" fill="#FACC15"/>
+                            <text x="60" y="94" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="7" fill="#0F172A" text-anchor="middle">GRATIS</text>
+                        </svg>
+                    </div>
+
+                    <!-- Información del producto -->
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between text-xs font-semibold text-purple-600 mb-1.5">
+                            <span>Flujo ${p.categoryLabel}</span>
+                            <div class="flex items-center gap-1" title="Nivel de absorción: ${p.drops}/5">${dropsHtml}</div>
+                        </div>
+                        <h3 class="font-extrabold text-lg text-slate-900 leading-snug mb-2">${p.name}</h3>
+                        <p class="text-sm text-slate-600 mb-4 flex-1">${p.desc}</p>
+
+                        <!-- Precio tachado + 0€ GRATIS -->
+                        <div class="flex items-baseline gap-2 mb-4">
+                            <span class="text-xl font-extrabold text-pink-600">0€ GRATIS</span>
+                            <span class="text-xs font-medium text-slate-400 line-through">${p.originalPrice}</span>
+                        </div>
+
+                        <button onclick="addToCart('${p.id}')" class="w-full bg-xoxYellow hover:bg-xoxYellowHover text-slate-900 font-extrabold text-sm py-3 rounded-full shadow-sm hover:shadow-md transition flex items-center justify-center gap-2">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span>Añadir gratis</span>
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Configurar botones de filtro
+        function setupFilters() {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => {
+                        b.className = 'filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-slate-700 border border-pink-200 hover:border-pink-400';
+                    });
+                    btn.className = 'filter-btn active px-5 py-2.5 rounded-full text-sm font-bold transition shadow-sm bg-gradient-to-r from-pink-500 to-violet-600 text-white';
+                    renderProducts(btn.dataset.filter);
+                });
+            });
+        }
+
+        // --- LÓGICA DEL CARRITO ---
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`"${product.name}" añadido por 0€`);
+        }
+
+        function updateQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+
+            const emptyEl = document.getElementById('cart-empty');
+            const listEl = document.getElementById('cart-list');
+            const footerEl = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                emptyEl.classList.remove('hidden');
+                listEl.innerHTML = '';
+                footerEl.classList.add('hidden');
+            } else {
+                emptyEl.classList.add('hidden');
+                footerEl.classList.remove('hidden');
+                listEl.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-pink-100 bg-pink-50/40">
+                        <div class="flex-1 min-w-0">
+                            <p class="font-bold text-sm text-slate-900 truncate">${item.name}</p>
+                            <p class="text-xs text-slate-500">${item.units} • <strong class="text-pink-600">0,00 €</strong></p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white border border-pink-200 rounded-full px-2 py-1">
+                            <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 rounded-full hover:bg-pink-100 text-pink-600 font-bold flex items-center justify-center">-</button>
+                            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 rounded-full hover:bg-pink-100 text-pink-600 font-bold flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            overlay.classList.remove('hidden');
+            setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+            drawer.classList.remove('translate-x-full');
+        }
+
+        function closeCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            drawer.classList.add('translate-x-full');
+            overlay.classList.add('opacity-0');
+            setTimeout(() => overlay.classList.add('hidden'), 300);
+        }
+
+        function showCheckoutForm() {
+            document.getElementById('cart-items-view').classList.add('hidden');
+            document.getElementById('cart-footer').classList.add('hidden');
+            document.getElementById('checkout-form-view').classList.remove('hidden');
+        }
+
+        function showCartItems() {
+            document.getElementById('checkout-form-view').classList.add('hidden');
+            document.getElementById('cart-items-view').classList.remove('hidden');
+            if (cart.length > 0) {
+                document.getElementById('cart-footer').classList.remove('hidden');
+            }
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('ship-name').value.trim();
+            const address = document.getElementById('ship-address').value.trim();
+            const zip = document.getElementById('ship-zip').value.trim();
+            const city = document.getElementById('ship-city').value.trim();
+            const email = document.getElementById('ship-email').value.trim();
+
+            document.getElementById('conf-name').textContent = name;
+            document.getElementById('conf-address').textContent = `${address}, ${zip} ${city}`;
+            document.getElementById('conf-email').textContent = email;
+            document.getElementById('conf-order-id').textContent = 'XOX-' + Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById('checkout-form-view').classList.add('hidden');
+            document.getElementById('confirmation-view').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function resetAndClose() {
+            cart = [];
+            updateCartUI();
+            document.getElementById('shipping-form').reset();
+            document.getElementById('confirmation-view').classList.add('hidden');
+            document.getElementById('cart-items-view').classList.remove('hidden');
+            closeCart();
+        }
+
+        // --- FAQ ---
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // --- TOAST ---
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+        }
+    </script>
+</body>
+</html>
